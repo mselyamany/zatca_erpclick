@@ -1,0 +1,81 @@
+/* R3: approved A4 layout. All visual rules remain scoped to this print format. */
+@page { size: A4; margin: 10mm 0; }
+.print-format {
+  page-size: A4; margin-top: 10mm; margin-bottom: 10mm; margin-left: 0mm; margin-right: 0mm; padding: 0 !important;
+  width: 210mm !important; max-width: 100% !important;
+  background: #fff !important; box-sizing: border-box !important;
+}
+.zi-page, .zi-page * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.zi-page { width: 539pt; max-width: 100%; margin: 0 auto; padding: 28pt 0 28pt; font: 400 9pt/1.25 ZatcaAlmarai, Arial, sans-serif !important; color: #151923; direction: ltr; text-align: left; }
+.zi-page table { border-spacing: 0 !important; border-collapse: collapse !important; table-layout: fixed; width: 100%; margin: 0 !important; font: inherit; color: inherit; }
+.zi-page td, .zi-page th { padding: 0; vertical-align: middle; border: 0; font: inherit; color: inherit; overflow-wrap: break-word; word-wrap: break-word; }
+.zi-page img { max-width: none; }
+.zi-cover { position: relative; min-height: 92pt; padding: 30pt 15pt 8pt; page-break-inside: avoid; }
+.zi-header-art { position: absolute; top: 0; left: 0; width: 100%; height: 44.5pt; }
+.zi-green-art { position: absolute; top: 19pt; left: 0; width: 100%; height: 11.5pt; }
+.zi-page .zi-brand { position: relative; width: 100%; height: 54pt; }
+.zi-page .zi-logo { width: 70pt; padding-right: 8pt; }
+.zi-logo img { display: block; width: auto; height: auto; max-height: 54pt; max-width: 62pt; }
+.zi-page .zi-brand-name { padding: 4pt 0 0; text-align: left; color: #14183e; font-weight: 700; }
+.zi-name-ar { font-size: 15pt; line-height: 1.25; text-align: left; }
+.zi-name-en { font-size: 12pt; line-height: 1.3; text-align: left; }
+.zi-main { width: auto; margin: 0 12pt; }
+.zi-page .zi-heading { background: #292f6f !important; color: white !important; }
+.zi-page .zi-heading td { background: #292f6f !important; color: white !important; font-weight: 700; font-size: 11pt; line-height: 1.12; height: 22pt; padding: 2pt 5pt; }
+.zi-page .zi-title { table-layout: auto; }
+.zi-page .zi-title td { font-size: 14pt; height: 25pt; }
+.zi-page .zi-ar { text-align: right; direction: rtl; }
+.zi-page .zi-mid { text-align: center; direction: ltr; }
+.zi-page .zi-num { direction: ltr; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; overflow-wrap: normal; word-wrap: normal; }
+.zi-page .zi-num.zi-compact { font-size: 7.4pt; }
+.zi-page .zi-num.zi-small { font-size: 6.4pt; }
+.zi-page .zi-meta td { height: 18pt; border-bottom: .45pt solid #d5d8e0; padding: 1pt 4pt; font-size: 9pt; }
+.zi-page .zi-parties { page-break-inside: avoid; break-inside: avoid; }
+.zi-page .zi-parties > tbody > tr > td { border: .45pt solid #d5d8e0; padding: 2pt 3pt; font-size: 8pt; }
+.zi-page .zi-parties > tbody > .zi-parties-head > td { padding: 0; border: 0; }
+.zi-page .zi-parties-head > td:first-child { border-right: .5pt solid white !important; }
+.zi-page .zi-parties .zi-heading td { font-size: 11.5pt; height: 23pt; }
+.zi-page .zi-parties .zi-name-row > td { height: 19pt; font-size: 9pt; text-align: center; }
+.zi-page .zi-parties .zi-ar-name { font-weight: 700; }
+.zi-page .zi-parties .zi-address-row > td { height: 36pt; white-space: pre-line; text-align: center; font-size: 8.5pt; }
+.zi-page .zi-parties .zi-party-detail > td { height: 22pt; }
+.zi-page .zi-items { border-bottom: .7pt solid #292f6f; }
+.zi-items thead { display: table-header-group; }
+.zi-page .zi-items th { color: #fff !important; background: #292f6f !important; font-size: 8.6pt; font-weight: 700; line-height: 1.18; height: 52pt; padding: 3pt 2pt; text-align: center; vertical-align: top; }
+.zi-items th div:first-child { min-height: 23pt; padding-top: 1pt; }
+.zi-items th div:last-child { font-size: 8.1pt; }
+.zi-page .zi-items td { border: .45pt solid #d5d8e0; padding: 3pt 2pt; height: 27pt; font-size: 8.5pt; vertical-align: middle; }
+.zi-page .zi-items tr { page-break-inside: avoid; break-inside: avoid; }
+.zi-page .zi-items .zi-desc { text-align: center; white-space: pre-line; }
+.zi-page .zi-items .zi-num.zi-compact { font-size: 7.2pt; }
+.zi-page .zi-items .zi-num.zi-small { font-size: 6.2pt; }
+.zi-page .zi-summary { page-break-inside: avoid; break-inside: avoid; }
+.zi-page .zi-summary-cell { vertical-align: top; }
+.zi-page .zi-summary .zi-heading td { font-size: 11pt; }
+.zi-page .zi-total { border-bottom: .8pt solid #292f6f; }
+.zi-page .zi-total td { border-bottom: .45pt solid #d5d8e0; padding: 2pt 3pt; height: 22pt; font-size: 8.4pt; }
+.zi-page .zi-total .zi-due td { font-weight: 700; background: #f7f8fc !important; }
+.zi-page .zi-qr-cell { vertical-align: top; text-align: center; padding: 9pt 0 0; }
+.zi-page .zi-qr { display: block; width: 128pt; height: 128pt; max-width: 90%; margin: 0 auto; }
+.zi-qr-note { display: block; width: 128pt; max-width: 90%; padding: 35pt 0; margin: 0 auto; color: #444; font-size: 8pt; }
+.zi-footer { position: relative; margin-top: 36pt; min-height: 57.4pt; padding: 19.5pt 79pt 10.5pt 28pt; page-break-inside: avoid; break-inside: avoid; }
+.zi-footer-art { width: 100%; height: 100%; position: absolute; left: 0; top: 0; }
+.zi-page .zi-footer-details { position: relative; table-layout: fixed; color: #14183e; }
+.zi-page .zi-footer-details td { padding: 0 4pt 2pt 0; font-size: 8.4pt; }
+.zi-page .zi-registration td { font-size: 9pt; }
+.zi-registration b { color: #14183e; font-weight: 700; }
+@media screen { .print-format { margin: 0 auto !important; } }
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
+  .print-format { max-width: none !important; margin: 0 auto !important; }
+  .zi-page { padding-top: 0; padding-bottom: 0; }
+}
+
+/* Purchase reference block occupies the original QR area. */
+.zi-reference{text-align:center;font-size:10px;line-height:1.5;overflow-wrap:break-word}.zi-page .zi-qr-cell{padding:0 0 0 5pt}.zi-page .zi-reference .zi-heading td{font-size:9pt;height:22pt}.zi-page .zi-reference .zi-heading{margin-bottom:7px!important}.zi-reference strong{display:block;margin-bottom:7px;word-wrap:break-word}
+
+/* R2: one full-width supplier section. */
+.zi-page .zi-supplier .zi-party-detail > td { font-size: 9pt; }
+.zi-page .zi-supplier .zi-supplier-name .zi-mid { font-weight:700; }
+.zi-page .zi-supplier .zi-supplier-address .zi-mid { white-space:pre-line; line-height:1.35; padding:5pt 4pt; }
+.zi-page .zi-supplier .zi-mid { unicode-bidi:plaintext; }

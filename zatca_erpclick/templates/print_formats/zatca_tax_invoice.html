@@ -1,0 +1,115 @@
+<!-- ZATCA-ERPCLICK-PRINT-R3 -->
+{% set c = get_invoice_print_context(doc) %}
+<style>
+@font-face { font-family: ZatcaAlmarai; src: url("{{ c.font }}") format("truetype"); font-weight: 400; }
+@font-face { font-family: ZatcaAlmarai; src: url("{{ c.font_bold }}") format("truetype"); font-weight: 700; }
+</style>
+{% macro heading(en, ar, extra="") -%}
+<table class="zi-heading {{ extra }}"><tbody><tr><td>{{ en|e }}</td><td class="zi-ar" lang="ar">{{ ar|e }}</td></tr></tbody></table>
+{%- endmacro %}
+{% macro pair(en, val, ar, numeric=false) -%}
+{% set v = val if val is not none and val != "" else "—" -%}
+<td>{{ en|e }}</td><td class="zi-mid{% if numeric %} zi-num{% if v|string|length > 19 %} zi-small{% elif v|string|length > 15 %} zi-compact{% endif %}{% endif %}">{{ v|e }}</td><td class="zi-ar" lang="ar">{{ ar|e }}</td>
+{%- endmacro %}
+{% macro data_row(en, value, ar, extra="", numeric=false) -%}
+<tr class="{{ extra }}">{{ pair(en, value, ar, numeric) }}</tr>
+{%- endmacro %}
+<div class="zi-page" dir="ltr">
+  <div class="zi-cover">
+    <img class="zi-header-art" src="{{ c.header|e }}" alt="">
+    <img class="zi-green-art" src="{{ c.green|e }}" alt="">
+    <table class="zi-brand"><tbody><tr>
+      {% if c.logo %}<td class="zi-logo"><img src="{{ c.logo|e }}" alt=""></td>{% endif %}
+      <td class="zi-brand-name">
+        {% if c.seller_ar %}<div class="zi-name-ar" lang="ar" dir="rtl">{{ c.seller_ar|e }}</div>{% endif %}
+        {% if c.seller_en %}<div class="zi-name-en" lang="en" dir="ltr">{{ c.seller_en|e }}</div>{% endif %}
+      </td>
+    </tr></tbody></table>
+  </div>
+  <div class="zi-main">
+    <div class="zi-invoice-meta">
+      {% if c.is_return %}{{ heading("CREDIT NOTE", "إشعار دائن", "zi-title") }}
+      {% elif c.is_debit %}{{ heading("DEBIT NOTE", "إشعار مدين", "zi-title") }}
+      {% elif c.b2c %}{{ heading("SIMPLIFIED TAX INVOICE", "فاتورة ضريبية مبسطة", "zi-title") }}
+      {% else %}{{ heading("TAX INVOICE", "فاتورة ضريبية", "zi-title") }}{% endif %}
+      <table class="zi-meta">
+        <colgroup><col style="width:30%"><col style="width:40%"><col style="width:30%"></colgroup>
+        <tbody>
+        {{ data_row("Invoice Number", c.number, "رقم الفاتورة") }}
+        {{ data_row("Invoice Issue Date", c.issue, "تاريخ إصدار الفاتورة") }}
+        {{ data_row("Payment Due Date", c.due, "تاريخ استحقاق الدفع") }}
+        </tbody>
+      </table>
+    </div>
+    <table class="zi-parties">
+      <colgroup><col style="width:11%"><col style="width:27%"><col style="width:12%"><col style="width:16%"><col style="width:22%"><col style="width:12%"></colgroup>
+      <tbody>
+        <tr class="zi-parties-head"><td colspan="3">{{ heading("SELLER", "بيانات البائع") }}</td><td colspan="3">{{ heading("BUYER", "بيانات المشتري") }}</td></tr>
+        <tr class="zi-name-row"><td colspan="3" class="zi-centered-name">{{ (c.seller_en or "—")|e }}</td><td colspan="3" class="zi-centered-name">{{ (c.buyer_en or "—")|e }}</td></tr>
+        <tr class="zi-name-row"><td colspan="3" class="zi-centered-name zi-ar-name" lang="ar" dir="rtl">{{ (c.seller_ar or "—")|e }}</td><td colspan="3" class="zi-centered-name zi-ar-name" lang="ar" dir="rtl">{{ (c.buyer_ar or "—")|e }}</td></tr>
+        <tr class="zi-address-row"><td colspan="3" class="zi-address" dir="auto">{{ (c.seller_address or "—")|e }}</td><td colspan="3" class="zi-address" dir="auto">Address / العنوان: {{ (c.buyer_address or "—")|e }}</td></tr>
+        <tr class="zi-party-detail">{{ pair("Tax Number", c.seller_tax, "الرقم الضريبي", true) }}{{ pair("Tax Number", c.buyer_tax, "الرقم الضريبي", true) }}</tr>
+        <tr class="zi-party-detail">{{ pair("Phone", c.seller_phone, "هاتف") }}{{ pair("Phone", c.buyer_phone, "هاتف") }}</tr>
+        <tr class="zi-party-detail">{{ pair("Email", c.seller_email, "البريد الإلكتروني") }}{{ pair("Purchase Order No.", c.po, "رقم أمر الشراء") }}</tr>
+      </tbody>
+    </table>
+    <table class="zi-items">
+      <colgroup><col style="width:19.4%"><col style="width:16.5%"><col style="width:9.7%"><col style="width:17.3%"><col style="width:9.5%"><col style="width:14.8%"><col style="width:12.8%"></colgroup>
+      <thead>
+        <tr>
+          <th><div>ITEM<br>DESCRIPTION</div><div lang="ar" dir="rtl">وصف الصنف</div></th>
+          <th><div>UNIT PRICE</div><div lang="ar" dir="rtl">سعر الوحدة</div></th>
+          <th><div>QUANTITY</div><div lang="ar" dir="rtl">الكمية</div></th>
+          <th><div>TAXABLE<br>AMOUNT</div><div lang="ar" dir="rtl">المبلغ الخاضع<br>للضريبة</div></th>
+          <th><div>TAX RATE</div><div lang="ar" dir="rtl">نسبة الضريبة</div></th>
+          <th><div>TAX AMOUNT</div><div lang="ar" dir="rtl">{{ c.tax_label_ar|e }}</div></th>
+          <th><div>TOTAL</div><div lang="ar" dir="rtl">المجموع</div></th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for row in c["items"] %}
+        <tr>
+          <td class="zi-desc" dir="auto">{{ row.description|e }}</td>
+          {% for value in (row.price, row.qty, row.net, row.rate, row.tax, row.total) %}
+          <td class="zi-num{% if value|string|length > 19 %} zi-small{% elif value|string|length > 15 %} zi-compact{% endif %}">{{ value|e }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <table class="zi-summary">
+      <colgroup><col style="width:67%"><col style="width:33%"></colgroup>
+      <tbody><tr>
+        <td class="zi-summary-cell">
+          {{ heading("TOTAL AMOUNTS", "المبالغ الإجمالية") }}
+          <table class="zi-total">
+            <colgroup><col style="width:34%"><col style="width:29%"><col style="width:37%"></colgroup>
+            <tbody>{% for en, ar, amount in c.totals %}{{ data_row(en, amount, ar, "zi-due" if loop.last else "", true) }}{% endfor %}</tbody>
+          </table>
+        </td>
+        <td class="zi-qr-cell">
+          {% if c.qr %}<img class="zi-qr" src="{{ c.qr|e }}" alt="ZATCA QR">
+          {% else %}<span class="zi-qr-note">QR unavailable<br><span lang="ar" dir="rtl">رمز الاستجابة السريعة غير متاح</span></span>{% endif %}
+        </td>
+      </tr></tbody>
+    </table>
+    <div class="zi-terms">
+      {{ heading("TERMS AND CONDITIONS", "الشروط والأحكام", "zi-terms-heading") }}
+      <div class="zi-terms-body">
+        {% if c.terms %}<div class="zi-terms-text" dir="auto">{{ c.terms|e }}</div>{% endif %}
+        <table class="zi-bank"><colgroup><col style="width:30%"><col style="width:40%"><col style="width:30%"></colgroup><tbody>
+          {{ data_row("Name of Bank", c.bank.get("bank"), "اسم البنك") }}
+          {{ data_row("Account No.", c.bank.get("bank_account_no"), "رقم الحساب") }}
+          {{ data_row("IBAN", c.bank.get("iban"), "الآيبان") }}
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="zi-footer">
+    <img src="{{ c.footer|e }}" class="zi-footer-art" alt="">
+    <table class="zi-footer-details"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><tbody>
+      <tr class="zi-contact"><td>Tel. {{ (c.seller_phone or "—")|e }}{% if c.seller_mobile %} &nbsp; | &nbsp; {{ c.seller_mobile|e }}{% endif %}</td><td>{{ (c.seller_email or "—")|e }}</td></tr>
+      <tr class="zi-registration"><td><b>{{ c.registration_label|e }}</b> {{ (c.seller_cr or "—")|e }}</td><td><b>VAT No.</b> {{ (c.seller_tax or "—")|e }}</td></tr>
+    </tbody></table>
+  </div>
+</div>
